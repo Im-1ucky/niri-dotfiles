@@ -28,8 +28,7 @@ $cmd_duration\
 $line_break
 $character"""
 
-palette = 'catppuccin_mocha'
-
+palette = 'custom'
 [os]
 disabled = false
 style = "bg:red fg:crust"
@@ -287,3 +286,13 @@ surface0 = "#363a4f"
 base = "#24273a"
 mantle = "#1e2030"
 crust = "#181926"
+
+[palettes.custom]
+red = "#e4e4e7"
+peach = "#c4c4cc"
+yellow = "#a1a1aa"
+green = "#82828c"
+sapphire = "#686872"
+lavender = "#52525b"
+crust = "#09090b"
+

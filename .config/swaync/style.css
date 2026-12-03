@@ -52,7 +52,7 @@
    🔔 Notifications
 -------------------------------------- */
 .notification {
-    background-color: @background;
+    background-color: @toggle_fg;
     border: 1px solid alpha(@foreground, 0.05);
     border-radius: 2px;
     padding: 6px 10px;
@@ -208,7 +208,7 @@ tooltip {
 
 .widget-buttons-grid button.toggle:checked label {
     background: transparent;
-    color: @background;
+    color: @toggle_fg;
 }
 
 

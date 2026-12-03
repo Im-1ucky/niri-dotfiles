@@ -49,7 +49,7 @@
   "custom/brightness": {
     "tooltip": true,
     "interval": 5,
-    "format": "󰃠 {}%",
+    "format": "󰃠 {}",
     "exec": "brightnessctl | grep -o '[0-9]\\{1,3\\}%'",
     "tooltip-format": "{}%",
     "on-click": "bash -c '$HOME/.config/waybar/scripts/brightness.sh'",
