@@ -58,7 +58,11 @@ mkdir -p "$REPO/.config/waybar"
 cp -r ~/.config/waybar/. "$REPO/.config/waybar/"
 rm -f "$REPO/.config/waybar/generated-theme.css"
 
-cp -r ~/.config/yazi "$REPO/.config/"
+# Yazi
+chmod -R u+rwX "$REPO/.config/yazi" 2>/dev/null || true
+rm -rf "$REPO/.config/yazi"
+mkdir -p "$REPO/.config/yazi"
+cp -f ~/.config/yazi/*.toml "$REPO/.config/yazi/"
 
 # -----------------------
 # Theme system

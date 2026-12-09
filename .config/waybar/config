@@ -1,5 +1,4 @@
 {
-
   "layer": "top",
   "position": "top",
   "height": 31,
@@ -16,14 +15,12 @@
   "modules-left": [
     "cpu",
     "memory",
-    "custom/temp",
+    "custom/temp"
   ],
-
 
   "modules-center": [
     "niri/workspaces"
   ],
-
 
   "modules-right": [
     "clock",
@@ -33,8 +30,6 @@
     "pulseaudio",
     "custom/brightness",
     "custom/power",
-    "custom/notification",
-  ],
-
-
+    "custom/notification"
+  ]
 }

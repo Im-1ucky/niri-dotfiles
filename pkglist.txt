@@ -53,6 +53,7 @@ imagemagick
 intel-ucode
 iw
 iwd
+jadx
 jdk17-openjdk
 jetbrains-toolbox
 jq
@@ -127,9 +128,11 @@ swaybg
 swayidle
 swaylock-effects
 swaync
+tailscale
 tcpdump
 termdown
 terminus-font
+terraform
 tmux
 tor
 tree

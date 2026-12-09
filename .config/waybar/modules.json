@@ -26,9 +26,8 @@
 
   "memory": {
     "interval": 5,
-    "format": "M {used}G",
+    "format": "M {used:.2f}G",
     "format-alt": "M {percentage}%",
-    "max-length": 10,
     "on-click": "baobab"
   },
 

@@ -1,4 +1,5 @@
 @import url("generated-theme.css");
+
 * {
     font-family: "Symbols Nerd Font Mono", monospace;
     font-size: 14px;
@@ -11,18 +12,24 @@
 }
 
 #custom-notification {
-    padding: 6px 14px; /* space around icon */
-    margin-right: 8px; /* small gap from edge */
-    border-radius: 999px; /* pill */
-    background: @pill_bg; /* dark pill bg */
-    color: @pill_fg; /* icon color */
+    padding: 6px 14px;
+    /* space around icon */
+    margin-right: 8px;
+    /* small gap from edge */
+    border-radius: 999px;
+    /* pill */
+    background: @pill_bg;
+    /* dark pill bg */
+    color: @pill_fg;
+    /* icon color */
     border: 2px solid @primary;
 }
 
 #cpu {
     padding: 6px 12px;
     margin-left: 8px;
-    margin-right: 5px; /* top right bottom left → ONLY CPU gets left: 8px */
+    margin-right: 5px;
+    /* top right bottom left → ONLY CPU gets left: 8px */
     background: @pill_bg;
     border-radius: 999px;
     border: 2px solid @primary;
@@ -138,6 +145,7 @@
 /* Active workspace - larger pill shape */
 #workspaces button.active {
     min-width: 40px;
+    padding: 0;
     background: @primary;
     box-shadow: 0 0 8px alpha(@primary, 0.4);
 }
