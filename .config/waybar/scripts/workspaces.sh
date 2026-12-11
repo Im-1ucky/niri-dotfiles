@@ -9,6 +9,18 @@ roman() {
 }
 
 render() {
+  unset ACCENT ACCENT_FG
+  [[ -f "$HOME/.config/theme/colors.sh" ]] && source "$HOME/.config/theme/colors.sh"
+
+  CURRENT_THEME=$(cat "$HOME/.config/theme/current-theme" 2>/dev/null)
+  if [[ "$CURRENT_THEME" == "black" ]]; then
+    BG="${ACCENT:-#d6dadb}"
+    FG="${ACCENT_FG:-#09090b}"
+  else
+    BG="${ACCENT:-$PRIMARY}"
+    FG="${ACCENT_FG:-#f4f4f5}"
+  fi
+
   niri msg -j workspaces 2>/dev/null | jq -r '
     sort_by(.idx) as $ws |
     ($ws | map(.idx) | max // 1) as $last |
@@ -24,11 +36,11 @@ render() {
     while IFS='|' read -r idx focused occupied; do
       label=$(roman "$idx")
       if [ "$focused" = "true" ]; then
-        out+="<span background='#71717a' color='#000000'><b> $label </b></span>"
+        out+="<span background='${BG}' color='${FG}'><b> $label </b></span>"
       elif [ "$occupied" = "true" ]; then
         out+="<span color='#f4f4f5'> $label </span>"
       else
-        out+="<span color='#d6dadb'> $label </span>"
+        out+="<span color='#71717a'> $label </span>"
       fi
     done
     printf '{"text":"%s"}\n' "$out"

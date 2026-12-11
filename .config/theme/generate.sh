@@ -30,17 +30,17 @@ INNER_EOF
 
 CURRENT_THEME_NAME=$(cat "$HOME/.config/theme/current-theme" 2>/dev/null)
 if [[ "$CURRENT_THEME_NAME" == "black" ]]; then
-  PILL_BG="#d6dadb"
-  PILL_FG="#09090b"
+  ACCENT="${ACCENT:-#d6dadb}"
+  ACCENT_FG="${ACCENT_FG:-#09090b}"
 else
-  PILL_BG="rgba(15, 23, 42, 0.9)"
-  PILL_FG="$PRIMARY"
+  ACCENT="${ACCENT:-$PRIMARY}"
+  ACCENT_FG="${ACCENT_FG:-#f4f4f5}"
 fi
 
 cat >"$HOME/.config/waybar/generated-theme.css" <<INNER_EOF
 @define-color primary $PRIMARY;
-@define-color pill_bg $PILL_BG;
-@define-color pill_fg $PILL_FG;
+@define-color accent $ACCENT;
+@define-color accent_fg $ACCENT_FG;
 INNER_EOF
 
 # -----------------------

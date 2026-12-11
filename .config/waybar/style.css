@@ -17,7 +17,6 @@ window#waybar {
 }
 
 /* WORKSPACES */
-/* WORKSPACES */
 #custom-workspaces {
     background-color: #000000;
     color: #71717a;
@@ -40,8 +39,8 @@ window#waybar {
 }
 
 #workspaces button.active {
-    background-color: #f4f4f5;
-    color: #000000;
+    background-color: @accent;
+    color: @accent_fg;
 }
 
 #workspaces button:hover {
@@ -62,34 +61,29 @@ window#waybar {
 }
 
 #custom-notification.notification,
-#custom-notification.dnd-notification {
-    background-color: #141416;
-    color: #f4f4f5;
-}
-
 #custom-notification.dnd-none,
 #custom-notification.dnd-notification {
-    color: #f4f4f5;
+    background-color: #000000;
+    color: @accent;
 }
 
-/* LEFT, CENTER & RIGHT MODULES */
 #cpu,
 #memory,
 #custom-temp,
 #custom-battery,
 #clock,
 #pulseaudio,
-#custom-brightness,
+#backlight,
 #custom-network,
 #custom-caffeine,
 #custom-power {
     padding: 0 10px;
     background-color: #000000;
-    color: #d6dadb;
+    color: @accent;
 }
 
 #clock {
-    color: #f4f4f5;
+    color: @accent;
 }
 
 #cpu:hover,
@@ -98,7 +92,7 @@ window#waybar {
 #custom-battery:hover,
 #clock:hover,
 #pulseaudio:hover,
-#custom-brightness:hover,
+#backlight:hover,
 #custom-network:hover,
 #custom-caffeine:hover,
 #custom-power:hover {
@@ -107,6 +101,43 @@ window#waybar {
 }
 
 #custom-caffeine.activated {
-    background-color: #f4f4f5;
-    color: #000000;
+    background-color: @accent;
+    color: @accent_fg;
+}
+
+/* VOLUME & BRIGHTNESS SLIDERS */
+#group-volume,
+#group-brightness {
+    background-color: #000000;
+}
+
+#pulseaudio-slider,
+#backlight-slider {
+    padding: 0 8px;
+    background-color: #000000;
+}
+
+#pulseaudio-slider slider,
+#backlight-slider slider {
+    min-height: 0px;
+    min-width: 0px;
+    opacity: 0;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+#pulseaudio-slider trough,
+#backlight-slider trough {
+    min-height: 6px;
+    min-width: 85px;
+    border-radius: 0px;
+    background-color: #28282a;
+}
+
+#pulseaudio-slider highlight,
+#backlight-slider highlight {
+    min-width: 6px;
+    border-radius: 0px;
+    background-color: @accent;
 }

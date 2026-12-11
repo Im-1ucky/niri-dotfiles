@@ -2,6 +2,8 @@ PRIMARY="#28282a"
 INACTIVE="#1c1c1e"
 FOREGROUND="#f4f4f5"
 RED="#f38ba8"
+ACCENT="#d6dadb"
+ACCENT_FG="#0909b"
 
 WALLPAPER="$THEME_DIR/black.jpg"
 

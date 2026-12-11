@@ -40,22 +40,16 @@
     "tooltip": false,
     "on-click": "~/.config/waybar/scripts/powermenu.sh"
   },
-  "custom/brightness": {
-    "tooltip": true,
-    "interval": 5,
-    "format": "󰃠 {}",
-    "exec": "brightnessctl | grep -o '[0-9]\\{1,3\\}%'",
-    "tooltip-format": "{}%",
-    "on-click": "bash -c '$HOME/.config/waybar/scripts/brightness.sh'",
-    "on-scroll-up": "brightnessctl set +5%",
-    "on-scroll-down": "brightnessctl set 5%-"
-  },
-  "custom/network": {
-    "exec": "~/.config/waybar/scripts/network-status.sh",
-    "interval": 5,
-    "tooltip": true,
-    "on-click": "kitty nmtui",
-    "max-length": 20
+  "group/volume": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "pulseaudio",
+      "pulseaudio/slider"
+    ]
   },
   "pulseaudio": {
     "scroll-step": 5,
@@ -75,6 +69,42 @@
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
     "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+  },
+  "pulseaudio/slider": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal"
+  },
+  "group/brightness": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "backlight",
+      "backlight/slider"
+    ]
+  },
+  "backlight": {
+    "format": "󰃠 {percent}%",
+    "tooltip": true,
+    "tooltip-format": "{percent}%",
+    "on-click": "bash -c '$HOME/.config/waybar/scripts/brightness.sh'",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+  "backlight/slider": {
+    "min": 5,
+    "max": 100,
+    "orientation": "horizontal"
+  },
+  "custom/network": {
+    "exec": "~/.config/waybar/scripts/network-status.sh",
+    "interval": 5,
+    "tooltip": true,
+    "on-click": "kitty nmtui",
+    "max-length": 20
   },
   "custom/caffeine": {
     "exec": "~/.config/waybar/scripts/caffeine.sh",

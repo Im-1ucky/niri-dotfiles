@@ -24,8 +24,8 @@
     "clock"
     ],
   "modules-right": [
-    "pulseaudio",
-    "custom/brightness",
+    "group/volume",
+    "group/brightness",
     "custom/network",
     "custom/caffeine",
     "custom/power"
