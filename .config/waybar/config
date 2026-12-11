@@ -1,35 +1,33 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 31,
-  "margin-top": 14,
-  "margin-bottom": -5,
+  "height": 40,
+  "margin-top": 0,
+  "margin-bottom": 0,
   "margin-left": 0,
   "margin-right": 0,
   "spacing": 0,
-  "gtk-layer-shell": true,
 
-  //LOAD MODULES
-  "include": ["modules.json"],
+  "include": [
+    "~/.config/waybar/modules.json"
+  ],
 
   "modules-left": [
+    "custom/notification",
     "cpu",
     "memory",
-    "custom/temp"
+    "custom/temp",
+    "custom/workspaces"
   ],
-
   "modules-center": [
-    "niri/workspaces"
-  ],
-
-  "modules-right": [
-    "clock",
     "custom/battery",
-    "custom/network",
-    "custom/caffeine",
+    "clock"
+    ],
+  "modules-right": [
     "pulseaudio",
     "custom/brightness",
-    "custom/power",
-    "custom/notification"
+    "custom/network",
+    "custom/caffeine",
+    "custom/power"
   ]
 }

@@ -1,162 +1,112 @@
-@import url("generated-theme.css");
+@import "generated-theme.css";
 
 * {
-    font-family: "Symbols Nerd Font Mono", monospace;
-    font-size: 14px;
-}
-
-#waybar {
-    background: transparent;
-    box-shadow: none;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 15px;
+    font-weight: bold;
     border: none;
+    border-radius: 0px;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
 }
 
+window#waybar {
+    background-color: #000000;
+    color: #f4f4f5;
+}
+
+/* WORKSPACES */
+/* WORKSPACES */
+#custom-workspaces {
+    background-color: #000000;
+    color: #71717a;
+    margin: 0 0 0 6px;
+    padding: 0 6px;
+}
+
+#custom-workspaces:hover {
+    background-color: #000000;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    background-color: transparent;
+    color: #71717a;
+}
+
+#workspaces button:not(.empty) {
+    color: #d6dadb;
+}
+
+#workspaces button.active {
+    background-color: #f4f4f5;
+    color: #000000;
+}
+
+#workspaces button:hover {
+    background-color: #28282a;
+    color: #f4f4f5;
+}
+
+/* NOTIFICATIONS */
 #custom-notification {
-    padding: 6px 14px;
-    /* space around icon */
-    margin-right: 8px;
-    /* small gap from edge */
-    border-radius: 999px;
-    /* pill */
-    background: @pill_bg;
-    /* dark pill bg */
-    color: @pill_fg;
-    /* icon color */
-    border: 2px solid @primary;
+    padding: 0 10px;
+    background-color: #000000;
+    color: #f4f4f5;
 }
 
-#cpu {
-    padding: 6px 12px;
-    margin-left: 8px;
-    margin-right: 5px;
-    /* top right bottom left → ONLY CPU gets left: 8px */
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
+#custom-notification:hover {
+    background-color: #28282a;
+    color: #f4f4f5;
 }
 
+#custom-notification.notification,
+#custom-notification.dnd-notification {
+    background-color: #141416;
+    color: #f4f4f5;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+    color: #f4f4f5;
+}
+
+/* LEFT, CENTER & RIGHT MODULES */
+#cpu,
 #memory,
-#custom-temp {
-    padding: 6px 12px;
-    margin: 0 5px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
-}
-
+#custom-temp,
+#custom-battery,
+#clock,
+#pulseaudio,
+#custom-brightness,
+#custom-network,
+#custom-caffeine,
 #custom-power {
-    padding: 6px 12px;
-    margin: 0 10px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
-}
-
-#custom-brightness {
-    padding: 6px 12px;
-    margin: 0 0px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
-}
-
-#custom-network {
-    padding: 6px 12px;
-    margin: 0 10px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
-}
-
-#pulseaudio {
-    padding: 6px 12px;
-    margin: 0 10px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
-}
-
-#custom-caffeine {
-    padding: 6px 12px;
-    margin: 0 0px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
-}
-
-#custom-battery {
-    padding: 6px 12px;
-    margin: 0 0px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
+    padding: 0 10px;
+    background-color: #000000;
+    color: #d6dadb;
 }
 
 #clock {
-    padding: 6px 12px;
-    margin: 0 10px;
-    background: @pill_bg;
-    border-radius: 999px;
-    border: 2px solid @primary;
-    color: @pill_fg;
-    font-weight: bold;
+    color: #f4f4f5;
 }
 
-/* Workspace pill */
-#workspaces {
-    background: @pill_bg;
-    padding: 6px 10px;
-    border-radius: 999px;
-    border: 2px solid @primary;
+#cpu:hover,
+#memory:hover,
+#custom-temp:hover,
+#custom-battery:hover,
+#clock:hover,
+#pulseaudio:hover,
+#custom-brightness:hover,
+#custom-network:hover,
+#custom-caffeine:hover,
+#custom-power:hover {
+    background-color: #141416;
+    color: #f4f4f5;
 }
 
-/* Workspace dots */
-#workspaces button {
-    all: unset;
-    min-width: 12px;
-    min-height: 12px;
-    border-radius: 999px;
-    background: alpha(@primary, 0.3);
-    margin: 0 4px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Hover */
-#workspaces button:hover {
-    background: alpha(@primary, 0.6);
-}
-
-/* Active workspace - larger pill shape */
-#workspaces button.active {
-    min-width: 40px;
-    padding: 0;
-    background: @primary;
-    box-shadow: 0 0 8px alpha(@primary, 0.4);
-}
-
-#workspaces button.active label {
-    color: @pill_bg;
-    font-weight: 700;
-    font-size: 12px;
-}
-
-/* Hide numbers on inactive workspaces */
-#workspaces button:not(.active) label {
-    font-size: 0;
+#custom-caffeine.activated {
+    background-color: #f4f4f5;
+    color: #000000;
 }

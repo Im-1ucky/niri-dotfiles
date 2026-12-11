@@ -1,5 +1,17 @@
+# Logs, caches & backups
 *.log
 *.cache
-.DS_Store
+*.bak
 *~
 *.swp
+.DS_Store
+
+# Runtime generated theme state (created by theme/generate.sh)
+.config/waybar/generated-theme.css
+.config/niri/generated-theme.kdl
+.config/theme/current-theme
+
+# Editor & tool local state
+.config/nvim/.neoconf.json
+.config/nvim/lazy-lock.json
+__pycache__/

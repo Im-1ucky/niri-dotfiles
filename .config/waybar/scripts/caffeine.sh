@@ -11,5 +11,5 @@ fi
 if pgrep -x swayidle >/dev/null; then
   echo '{"text":"󰾫","tooltip":"Caffeine: OFF"}'
 else
-  echo '{"text":"","tooltip":"Caffeine: ON"}'
+  echo '{"text":"󰅶","tooltip":"Caffeine: ON"}'
 fi

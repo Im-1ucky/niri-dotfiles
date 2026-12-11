@@ -16,21 +16,18 @@
     "on-click-right": "swaync-client -d -sw",
     "on-click-middle": "swaync-client -C -sw"
   },
-
   "cpu": {
     "interval": 5,
     "format": "C {usage}%",
     "max-length": 5,
     "on-click": "kitty --start-as=maximized btop"
   },
-
   "memory": {
     "interval": 5,
     "format": "M {used:.2f}G",
     "format-alt": "M {percentage}%",
     "on-click": "baobab"
   },
-
   "custom/temp": {
     "interval": 5,
     "format": " {}°C",
@@ -38,13 +35,11 @@
     "return-type": "json",
     "tooltip": true
   },
-
   "custom/power": {
     "format": "",
     "tooltip": false,
     "on-click": "~/.config/waybar/scripts/powermenu.sh"
   },
-
   "custom/brightness": {
     "tooltip": true,
     "interval": 5,
@@ -55,22 +50,19 @@
     "on-scroll-up": "brightnessctl set +5%",
     "on-scroll-down": "brightnessctl set 5%-"
   },
-
   "custom/network": {
     "exec": "~/.config/waybar/scripts/network-status.sh",
-    "interval": 2,
+    "interval": 5,
     "tooltip": true,
     "on-click": "kitty nmtui",
     "max-length": 20
   },
-
   "pulseaudio": {
     "scroll-step": 5,
     "format": "{icon} {volume}%",
     "format-muted": "󰝟 0%",
     "tooltip": true,
     "tooltip-format": "Volume: {volume}%\nDevice: {desc}",
-
     "format-icons": {
       "alsa_output.usb-JieLi_Technology_USB_Audio_2023.06.20-00.analog-stereo": "",
       "headphone": "",
@@ -79,13 +71,11 @@
       "speaker": "",
       "default": ""
     },
-
     "on-click": "kitty wiremix",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
     "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
   },
-
   "custom/caffeine": {
     "exec": "~/.config/waybar/scripts/caffeine.sh",
     "interval": 2,
@@ -94,7 +84,6 @@
     "tooltip": true,
     "on-click": "~/.config/waybar/scripts/caffeine.sh toggle"
   },
-
   "custom/battery": {
     "interval": 2,
     "exec": "~/.config/waybar/scripts/battery.sh",
@@ -102,14 +91,17 @@
     "tooltip": true,
     "on-click-right": "~/.config/waybar/scripts/battery.sh --switch"
   },
-
   "clock": {
     "interval": 1,
     "format": "{:%H:%M | %a %d %b}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
-
-  "niri/workspaces": {
-    "on-click": "activate"
+  "custom/workspaces": {
+    "exec": "~/.config/waybar/scripts/workspaces.sh",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false,
+    "on-scroll-up": "niri msg action focus-workspace-up",
+    "on-scroll-down": "niri msg action focus-workspace-down"
   }
 }

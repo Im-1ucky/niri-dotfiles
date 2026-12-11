@@ -119,6 +119,7 @@ ripgrep
 rofi
 rsync
 rtorrent
+scrcpy
 slurp
 smartmontools
 sof-firmware
