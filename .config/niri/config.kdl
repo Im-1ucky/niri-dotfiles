@@ -402,7 +402,7 @@ binds {
     // Apps
     Mod+Q { spawn "kitty"; }
     Mod+C { close-window; }
-    Mod+R { spawn "rofi" "-show" "drun"; }
+    Mod+R { spawn "sh" "-c" "pkill -x rofi || rofi -show drun"; }
     Mod+D { spawn "nemo"; }
     Mod+T { toggle-window-floating; }
     Mod+V { spawn-sh "$HOME/.local/bin/cliphist-rofi"; }

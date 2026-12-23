@@ -23,12 +23,13 @@ mainbox {
 }
 
 listview {
-    columns: 1;
-    lines: 4;
-    spacing: 30px;
-    layout: horizontal;
+    columns: 4;
+    lines: 1;
+    spacing: 0px;
+    layout: vertical;
+    scrollbar: false;
     fixed-height: false;
-    fixed-columns: false;
+    fixed-columns: true;
     background-color: transparent;
 }
 
@@ -36,7 +37,7 @@ element {
     background-color: transparent;
     text-color: #6c7086;
     orientation: horizontal;
-    padding: 0px 20px;
+    padding: 0px;
 }
 
 element-text {
